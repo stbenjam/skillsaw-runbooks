@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillsaw-runbooks"
+version = "0.1.0"
+description = "skillsaw plugin: lint operational runbooks as agent content"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+dependencies = [
+    "skillsaw>=0.14.1",
+]
+authors = [
+    { name = "Stephen Benjamin" },
+]
+keywords = ["skillsaw", "lint", "runbook", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/stbenjam/skillsaw-runbooks"
+Issues = "https://github.com/stbenjam/skillsaw-runbooks/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+# This is what makes the package a skillsaw plugin: skillsaw scans the
+# "skillsaw.plugins" entry point group and loads what each entry declares.
+# The name on the left is the plugin's short name (shown in
+# `skillsaw plugins` and used in `plugins: {disable: [...]}`); the value
+# points at the module whose SKILLSAW_* declarations provide the rules,
+# repository type, and tree contributor.
+[project.entry-points."skillsaw.plugins"]
+runbooks = "skillsaw_runbooks"
+
+# Optional plugin CLI: a console script named skillsaw-<plugin name> is
+# dispatched to as `skillsaw runbooks [args...]` (registered plugins only).
+[project.scripts]
+skillsaw-runbooks = "skillsaw_runbooks.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
